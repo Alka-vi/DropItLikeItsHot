@@ -474,7 +474,7 @@ fn menu_input(pad: PadState, keys: Vec<KeyState>) -> (PadState, Vec<KeyState>) {
         .filter(|(vk, _)| keys.iter().any(|k| k.virtual_key == *vk))
         .fold(0, |all, (_, action)| all | action);
     held |= BUTTONS.iter().filter(|(bit, _)| pad.buttons & bit != 0).fold(0, |all, (_, action)| all | action);
-    if pad.buttons & (VIEW | MENU | LEFT_STICK) == (VIEW | MENU | LEFT_STICK) {
+    if pad.buttons & (MENU | LEFT_STICK) == (MENU | LEFT_STICK) {
         held |= menu::TOGGLE;
     }
     if first_person_key().is_some_and(|vk| keys.iter().any(|k| k.virtual_key == vk)) {
