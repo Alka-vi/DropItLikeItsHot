@@ -458,7 +458,7 @@ fn menu_input(pad: PadState, keys: Vec<KeyState>) -> (PadState, Vec<KeyState>) {
         (0x2E, menu::DEFAULT),
         (0x08, menu::DEFAULT),
     ];
-    const BUTTONS: [(u32, u32); 9] = [
+    const BUTTONS: [(u32, u32); 11] = [
         (UP, menu::UP),
         (DOWN, menu::DOWN),
         (LEFT, menu::LEFT),
@@ -468,6 +468,8 @@ fn menu_input(pad: PadState, keys: Vec<KeyState>) -> (PadState, Vec<KeyState>) {
         (LEFT_SHOULDER, menu::PREV_PAGE),
         (RIGHT_SHOULDER, menu::NEXT_PAGE),
         (Y, menu::DEFAULT),
+        (VIEW, menu::TOGGLE),
+        (MENU, menu::TOGGLE),
     ];
     let mut held = KEYS
         .iter()
