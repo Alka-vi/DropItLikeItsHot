@@ -458,7 +458,7 @@ fn menu_input(pad: PadState, keys: Vec<KeyState>) -> (PadState, Vec<KeyState>) {
         (0x2E, menu::DEFAULT),
         (0x08, menu::DEFAULT),
     ];
-    const BUTTONS: [(u32, u32); 11] = [
+    const BUTTONS: [(u32, u32); 9] = [
         (UP, menu::UP),
         (DOWN, menu::DOWN),
         (LEFT, menu::LEFT),
@@ -468,14 +468,15 @@ fn menu_input(pad: PadState, keys: Vec<KeyState>) -> (PadState, Vec<KeyState>) {
         (LEFT_SHOULDER, menu::PREV_PAGE),
         (RIGHT_SHOULDER, menu::NEXT_PAGE),
         (Y, menu::DEFAULT),
-        (VIEW, menu::TOGGLE),
-        (MENU, menu::TOGGLE),
     ];
     let mut held = KEYS
         .iter()
         .filter(|(vk, _)| keys.iter().any(|k| k.virtual_key == *vk))
         .fold(0, |all, (_, action)| all | action);
     held |= BUTTONS.iter().filter(|(bit, _)| pad.buttons & bit != 0).fold(0, |all, (_, action)| all | action);
+    if pad.buttons & (VIEW | MENU | LEFT_STICK) == (VIEW | MENU | LEFT_STICK) {
+        held |= menu::TOGGLE;
+    }
     if first_person_key().is_some_and(|vk| keys.iter().any(|k| k.virtual_key == vk)) {
         held |= menu::FIRST_PERSON;
     }
